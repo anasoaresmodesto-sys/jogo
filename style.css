@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
 
 :root{
   --deep:#1a0f2e;
@@ -89,7 +90,7 @@ input{font-family:inherit;}
 .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--ink);}
 
 /* ===== title screen ===== */
-#screen-title{display:flex; align-items:center; justify-content:center; padding:20px;}
+#screen-title.active{display:flex; align-items:center; justify-content:center; padding:20px;}
 .bg-sparkles{
   position:absolute; inset:0; pointer-events:none;
   background-image:radial-gradient(2px 2px at 20% 30%, #fff, transparent),
@@ -216,7 +217,7 @@ input{font-family:inherit;}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 
 /* ===== result ===== */
-#screen-result{display:flex; align-items:center; justify-content:center; padding:90px 16px;}
+#screen-result.active{display:flex; align-items:center; justify-content:center; padding:90px 16px;}
 .result-card{max-width:440px; width:100%; text-align:center;}
 .stars{font-size:32px; margin:10px 0 16px; letter-spacing:6px;}
 .score-bars{display:flex; flex-direction:column; gap:8px; text-align:left; margin-bottom:14px;}
