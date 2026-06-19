@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Desfile da Diversidade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== HUD SUPERIOR (fica visível em quase todas as telas) ===================== -->
+<header id="hud" class="hud hidden">
+  <div class="hud-left">
+    <button id="btnBack" class="icon-btn" title="Voltar">‹</button>
+    <div class="player-chip">
+      <div id="hudAvatarMini" class="hud-avatar-mini"></div>
+      <div class="player-chip-text">
+        <span id="hudName">Estilista</span>
+        <div class="xp-bar"><div id="hudXpFill" class="xp-fill"></div></div>
+      </div>
+      <span id="hudLevel" class="level-pill">Nv. 1</span>
+    </div>
+  </div>
+  <div class="hud-right">
+    <div class="coin-chip"><span class="gem">💎</span><span id="hudCoins">0</span></div>
+    <button id="btnSound" class="icon-btn" title="Som">🔊</button>
+  </div>
+</header>
+
+<!-- ===================== TELA: TÍTULO ===================== -->
+<section id="screen-title" class="screen active">
+  <div class="bg-sparkles"></div>
+  <div class="title-card">
+    <p class="eyebrow">✨ um jogo de moda para todo mundo ✨</p>
+    <h1 class="logo">DESFILE DA<span>DIVERSIDADE</span></h1>
+    <p class="tagline">Estilo é expressão. Respeito é essencial.</p>
+    <button id="btnStart" class="btn btn-primary btn-lg">Começar a Jornada</button>
+    <button id="btnContinue" class="btn btn-ghost hidden">Continuar como <span id="continueName"></span></button>
+    <p class="micro-note">Todos os cabelos. Todas as cores. Todos os corpos. Todas as histórias importam.</p>
+  </div>
+</section>
+
+<!-- ===================== TELA: CRIAÇÃO DE PERSONAGEM ===================== -->
+<section id="screen-create" class="screen">
+  <div class="create-wrap">
+    <div class="create-preview">
+      <div id="createAvatar" class="avatar-stage"></div>
+      <p class="preview-hint">Gire as opções ao lado para se ver do seu jeito 💫</p>
+    </div>
+    <div class="create-panel panel">
+      <h2>Crie a sua estilista</h2>
+      <label class="field-label">Como você quer ser chamada?</label>
+      <input id="inputName" class="text-input" maxlength="16" placeholder="Seu nome de estilista">
+
+      <label class="field-label">Tom de pele</label>
+      <div id="rowSkin" class="swatch-row"></div>
+
+      <label class="field-label">Tipo de corpo</label>
+      <div id="rowBody" class="chip-row"></div>
+
+      <label class="field-label">Estilo de cabelo</label>
+      <div id="rowHair" class="chip-row"></div>
+
+      <label class="field-label">Cor do cabelo</label>
+      <div id="rowHairColor" class="swatch-row"></div>
+
+      <button id="btnConfirmCreate" class="btn btn-primary btn-lg" style="margin-top:18px">Entrar no jogo</button>
+      <p class="micro-note">Não existe corpo, cor ou cabelo "certo". Existe o seu. ✨</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TELA: HUB / ESCOLHA DE CENÁRIO ===================== -->
+<section id="screen-hub" class="screen">
+  <div class="hub-top">
+    <h2 class="section-title">✨ Escolha seu cenário ✨</h2>
+    <p class="section-sub">Cada cenário é uma história. Vista-se com autenticidade, enfrente desafios e inspire mudanças!</p>
+  </div>
+  <div id="scenarioCards" class="scenario-cards"></div>
+  <nav class="hub-nav">
+    <button class="nav-btn" data-go="screen-shop">🛍️<span>Loja</span></button>
+    <button class="nav-btn" data-go="screen-missions">📋<span>Missões</span></button>
+    <button class="nav-btn" data-go="screen-favorites">💖<span>Favoritos</span></button>
+    <button class="nav-btn" data-go="screen-ranking">🏆<span>Ranking</span></button>
+  </nav>
+  <div class="banner-row">
+    <div class="banner banner-pink">🤝 <span>Respeito não é tendência, é compromisso.<br><i>Jogue, aprenda, transforme. O mundo é mais bonito quando todas as cores brilham juntas.</i></span></div>
+  </div>
+</section>
+
+<!-- ===================== TELA: LOJA ===================== -->
+<section id="screen-shop" class="screen">
+  <h2 class="section-title">🛍️ Loja da Diversidade</h2>
+  <div id="shopTabs" class="tab-row"></div>
+  <div id="shopGrid" class="item-grid"></div>
+</section>
+
+<!-- ===================== TELA: PROVADOR / CLOSET ===================== -->
+<section id="screen-closet" class="screen">
+  <h2 id="closetTitle" class="section-title">Monte seu look</h2>
+  <div class="closet-wrap">
+    <div class="closet-preview">
+      <div id="closetAvatar" class="avatar-stage"></div>
+    </div>
+    <div class="closet-panel panel">
+      <div id="closetTabs" class="tab-row small"></div>
+      <div id="closetGrid" class="item-grid small"></div>
+      <button id="btnGoRunway" class="btn btn-primary btn-lg">Desfilar agora 💃</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TELA: PASSARELA / JOGO ===================== -->
+<section id="screen-play" class="screen">
+  <div id="runwayBg" class="runway-bg">
+    <div id="walkerAvatar" class="avatar-stage walker"></div>
+    <div id="judgesRow" class="judges-row"></div>
+  </div>
+</section>
+
+<!-- ===================== TELA: RESULTADO ===================== -->
+<section id="screen-result" class="screen">
+  <div class="result-card panel">
+    <h2 id="resultTitle">Resultado do Desfile</h2>
+    <div id="resultStars" class="stars"></div>
+    <div id="resultScores" class="score-bars"></div>
+    <p id="resultQuote" class="quote"></p>
+    <div class="reward-row">
+      <span>+<b id="resultCoins">0</b> 💎</span>
+      <span>+<b id="resultXp">0</b> XP</span>
+    </div>
+    <div class="result-actions">
+      <button id="btnSaveLook" class="btn btn-ghost">💾 Salvar Look</button>
+      <button id="btnPlayAgain" class="btn btn-primary">Jogar de novo</button>
+      <button id="btnBackHub" class="btn btn-ghost">Voltar ao Hub</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TELA: MISSÕES ===================== -->
+<section id="screen-missions" class="screen">
+  <h2 class="section-title">📋 Missões Diárias</h2>
+  <div id="missionList" class="mission-list"></div>
+</section>
+
+<!-- ===================== TELA: FAVORITOS ===================== -->
+<section id="screen-favorites" class="screen">
+  <h2 class="section-title">💖 Looks Favoritos</h2>
+  <div id="favoritesGrid" class="favorites-grid"></div>
+  <p id="favoritesEmpty" class="micro-note hidden">Você ainda não salvou nenhum look. Monte um visual e toque em "Salvar Look" no resultado do desfile!</p>
+</section>
+
+<!-- ===================== TELA: RANKING ===================== -->
+<section id="screen-ranking" class="screen">
+  <h2 class="section-title">🏆 Ranking de Estilistas</h2>
+  <div id="rankingList" class="ranking-list"></div>
+</section>
+
+<!-- toast de notificação -->
+<div id="toast" class="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
